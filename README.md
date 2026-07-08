@@ -1,56 +1,48 @@
-Project README — How to use the docker-compose.yml
+# Jenkins with Docker Compose
 
-Overview
+## 1. Modify the environment file if needed
 
-This project includes a docker-compose.yml used to run the local services. The compose file is located at:
+Open [.env](.env) and update the values if you want different ports or settings.
 
-jenkins_local/team-jenkins-setup/docker-compose.yml
+Example:
 
-There is also an .env file in the same directory (jenkins_local/team-jenkins-setup/.env) — check and update it before starting the stack.
+```env
+JENKINS_HTTP_PORT=8080
+JENKINS_AGENT_PORT=50000
+```
 
-Prerequisites
+## 2. Run Docker Compose
 
-- Docker (Desktop or Engine) installed and running
-- Docker Compose v2 (as a plugin) or docker-compose v1. Examples below show both forms ("docker compose" and "docker-compose").
+From the project folder, start the container with:
 
-Quick start (macOS / Linux)
+```bash
+docker compose --env-file .env up -d
+```
 
-Open a terminal at the project root and run:
+## 3. Check that the container is running
 
-# Start the services in detached mode
-docker compose -f ./jenkins_local/team-jenkins-setup/docker-compose.yml up -d
+```bash
+docker compose ps
+```
 
-# OR (if your system uses docker-compose v1)
-docker-compose -f ./jenkins_local/team-jenkins-setup/docker-compose.yml up -d
+## 4. Check the container logs
 
-# To view logs
-docker compose -f ./jenkins_local/team-jenkins-setup/docker-compose.yml logs -f
+```bash
+docker compose logs -f
+```
 
-# To stop and remove containers, networks and default volumes
-docker compose -f ./jenkins_local/team-jenkins-setup/docker-compose.yml down
+## 5. Open Jenkins locally
 
-Common commands
+Open your web browser and go to:
 
-- Build images (if needed):
-  docker compose -f ./jenkins_local/team-jenkins-setup/docker-compose.yml build
+```text
+http://localhost:8080
+```
 
-- Recreate containers (pull latest images, rebuild, and recreate):
-  docker compose -f ./jenkins_local/team-jenkins-setup/docker-compose.yml up -d --build
+If you changed the HTTP port in [.env](.env), use that port instead.
 
-- Show running containers from the compose file:
-  docker compose -f ./jenkins_local/team-jenkins-setup/docker-compose.yml ps
+## 6. Stop the stack when you are done
 
-Notes
-
-- If you modify the .env file, re-create the stack so services pick up changes (docker compose down && docker compose up -d).
-- If using Docker Desktop on Windows, the same "docker compose" commands work in PowerShell and CMD.
-
-README.cmd (Windows)
-
-A companion README.cmd file is included at the project root. It prints this guidance and can also be used to run common compose actions from CMD. Usage:
-
-README.cmd [up|down|build|logs|ps]
-
-Replace the action with the desired command. Running without arguments prints the usage and helpful examples.
-
-If you need any additional commands or a different default path for the compose file, tell me what you'd like and I can update these files.
+```bash
+docker compose down
+```
