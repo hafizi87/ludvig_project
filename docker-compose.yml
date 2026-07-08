@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  jenkins:
+    image: nhafizi87/team-jenkins:v1
+    restart: unless-stopped
+    # use env vars so teammates can override host ports
+    ports:
+      - "${JENKINS_HTTP_PORT:-8080}:8080"
+      - "${JENKINS_AGENT_PORT:-50000}:50000"
+    volumes:
+      - jenkins_data:/var/jenkins_home
+    environment:
+      - JAVA_OPTS=-Djenkins.install.runSetupWizard=false
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/login || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+volumes:
+  jenkins_data: {}
